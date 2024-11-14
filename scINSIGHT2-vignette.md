@@ -1,19 +1,4 @@
----
-title: "Integration of heterogeneous single-cell gene expression data including individual-level
-  information using scINSIGHT2"
-author: "Yudi Mu, ymu015@ucr.edu; Wei Vivian Li, weil@ucr.edu"
-date: "`r Sys.Date()`"
-output:
-  html_document:
-    df_print: paged
-  pdf_document: default
-vignette: "%\\VignetteIndexEntry{scINSIGHT2_tutorial} %\\VignetteEngine{knitr::rmarkdown}
-  %\\VignetteEncoding{UTF-8}\n"
----
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(fig.width = 8, fig.height = 4)
-```
+Integration of heterogeneous single-cell gene expression data including individual-level information using scINSIGHT2
 
 This vignette demonstrates how to use scINSIGHT2 package to analyze multiple single-cell gene expression matrices and how to obtain the factorized results from its returned objects. All datasets and obtained objects are included.
 
@@ -63,8 +48,8 @@ This code chunk shows how to run the main function of scINSIGHT2. To save time, 
 
 ```{r run scINSIGHT2, eval=FALSE, echo = TRUE, message=TRUE, results='hide'}
 #Run scINSIGHT2 main function
-final_result = scINSIGHT2_estimate(sim_object, p_candidate = c(3,4,5,6,7,8,9,10), \
-                                   B = 10, num.cores = 10, maxIter = 5000, libsize = libsize, \
+final_result = scINSIGHT2_estimate(sim_object, p_candidate = c(3,4,5,6,7,8,9,10), 
+                                   B = 10, num.cores = 10, maxIter = 5000, libsize = libsize, 
                                    out.dir = './test_results/')
 ```
 
@@ -215,4 +200,5 @@ library(cowplot)
 plot_grid(p1, p2, nrow = 1, ncol=2)
 ```
 
+<img width="976" alt="plots" src="https://github.com/user-attachments/assets/d4e0ce38-88e6-489d-9707-830ffefb9c11">
 
