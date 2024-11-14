@@ -1,1 +1,1 @@
-[vignette.pdf](https://github.com/user-attachments/files/17744000/vignette.pdf)
+[vignette.pdf](https://github.com/user-attachments/files/17744259/vignette.pdf)
