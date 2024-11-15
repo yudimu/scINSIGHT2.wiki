@@ -7,7 +7,7 @@ library(scINSIGHT2)
 ```
 
 ## Load data
-scINSIGHT2 requires a Seurat object as input, which should contain the count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix in the Seurat object, and processing steps will be performed automatically. Here, we demonstrate the usage with an example simulated dataset.
+scINSIGHT2 requires a Seurat object as input, which should contain the count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix in the Seurat object, and processing steps will be performed automatically. Here, we demonstrate the usage with an example simulated dataset. The dataset can be downloaded from XXXXXXXXXXX.
 
 
 ### Main components of the input Seurat object
