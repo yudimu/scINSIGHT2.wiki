@@ -156,7 +156,7 @@ integration_score$BMI
 
 ## tSNE plots colored by covariates
 
-In this section, we show how to draw tSNE plots colored by cluster, sample, age, BMI, gender, condition and cell type. We present tSNE plots colored by cell type and BMI as examples.
+In this section, we show how to draw 2D scatter plots based on the learned latent embeddings, where cells are colored by cell type and BMI as examples.
 
 ```{r tSNE}
 set.seed(1)
