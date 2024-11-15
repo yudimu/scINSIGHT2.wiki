@@ -18,28 +18,28 @@ table(sim_object@meta.data$orig.ident)
 ```
 
 ```
-##   1   2   3   4   5   6   7   8   9  10
-## 500 500 500 500 500 500 500 500 500 500
+#>   1   2   3   4   5   6   7   8   9  10
+#> 500 500 500 500 500 500 500 500 500 500
 ```
 
 Additionally, `meta.data` should also include individual-level covariates to be used in the integration model. In this example, we consider `age`, `BMI`, `gender`, `condition1`, and `condition2`. Suppose the samples belong to three conditions: healthy, mild (disease), and severe (disease). To represent these conditions, we use two dummy variables, `condition1` and `condition2`. For gender, a value of 1 represents male and 0 represents female. Here, in the simulation, age and BMI are scaled. 
 
 ```{r covariates, echo=TRUE, message=TRUE}
-#gender
+# gender
 table(sim_object@meta.data$gender)
-#mild, condition1
+# mild, condition1
 table(sim_object@meta.data$condition1)
-#severe, condition2
+# severe, condition2
 table(sim_object@meta.data$condition2)
 ```
 
 ```
-##    0    1
-## 3000 2000
-##    0    1
-## 4500  500
-##    0    1
-## 2000 3000
+#>    0    1
+#> 3000 2000
+#>    0    1
+#> 4500  500
+#>    0    1
+#> 2000 3000
 ```
 
 ## Run scINSIGHT2 algorithm
