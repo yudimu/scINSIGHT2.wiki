@@ -60,15 +60,15 @@ This code chunk demonstrates an example of running 'scINSIGHT2_estimate'. The `f
 
 ```{r run scINSIGHT2, eval=FALSE, echo = TRUE, message=TRUE, results='hide'}
 # Run scINSIGHT2 main function
-final_result = scINSIGHT2_estimate(sim_object, p_candidate = c(3,4,5,6,7,8,9,10), 
-                                   B = 10, num.cores = 10, maxIter = 5000, libsize = libsize, 
+final_result = scINSIGHT2_estimate(sim_object, p_candidate = 3:10, 
+                                   B = 10, num.cores = 10, libsize = libsize, 
                                    out.dir = './test_results/')
 ```
 
 
 
-## Intepret scINSIGHT2 results
-After we run the `scINSIGHT2_estimate` function on this simulation data, the final results will be saved as a list. In this example, the selected number of metagenes `p` is 4, with the corresponding `seed` as 6. Each column within the latent matrix `U_norm` signifies a distinct normalized metagene. The `V` matrix, on the other hand, represents the associated loadings of the metagenes. The variable `time` records the total time of the computation. To access the specific runtime information corresponding to a particular `p` and `seed` combination, please refer to the specific `.rds` file located under the output directory. `clusters` saves the clustering results based on normalized metagenes using Louvain method. 
+## Interpret scINSIGHT2 results
+After we run the `scINSIGHT2_estimate` function on this dataset, the final results will be saved as a list. In this example, the selected number of metagenes `p` is 4, with the corresponding `seed` as 6. Each column within the latent matrix `U_norm` signifies a distinct normalized metagene. The `V` matrix, on the other hand, represents the associated loadings of the metagenes. The variable `time` records the total time of the computation. `clusters` record the clustering results based on normalized metagenes using the Louvain method. 
 
 ```{r results, echo=TRUE}
 #Latent factor (normalized)
@@ -82,29 +82,29 @@ print(final_result[['time']])
 ```
 
 ```
-##            [,1]       [,2]        [,3]      [,4]
-## [1,] 0.11016458 -0.8190730 -0.22259674 -1.907047
-## [2,] 0.75158039 -0.8338523  0.40397122 -1.683789
-## [3,] 0.72940992 -1.0037241  0.41158910 -1.678177
-## [4,] 0.73192751 -0.8159401  0.40874273 -1.726297
-## [5,] 0.09606031 -0.7478355 -0.20489006 -1.937571
-## [6,] 0.22065916 -0.8910861  0.02265082 -1.976662
+#>            [,1]       [,2]        [,3]      [,4]
+#> [1,] 0.11016458 -0.8190730 -0.22259674 -1.907047
+#> [2,] 0.75158039 -0.8338523  0.40397122 -1.683789
+#> [3,] 0.72940992 -1.0037241  0.41158910 -1.678177
+#> [4,] 0.73192751 -0.8159401  0.40874273 -1.726297
+#> [5,] 0.09606031 -0.7478355 -0.20489006 -1.937571
+#> [6,] 0.22065916 -0.8910861  0.02265082 -1.976662
 
-##             [,1]       [,2]       [,3]        [,4]
-## [1,]  0.80110543  0.0000000  0.0000000  0.00000000
-## [2,]  0.41715242  0.1013504  0.0000000  0.00000000
-## [3,]  0.15575446  0.2961463  0.1328865  0.00000000
-## [4,]  0.72814593 -0.1205861 -0.0153658  0.34399213
-## [5,]  0.17425296  0.2876467  0.1184611 -0.02334409
-## [6,] -0.00830176  0.2900605 -0.2229521 -0.13562305
+#>             [,1]       [,2]       [,3]        [,4]
+#> [1,]  0.80110543  0.0000000  0.0000000  0.00000000
+#> [2,]  0.41715242  0.1013504  0.0000000  0.00000000
+#> [3,]  0.15575446  0.2961463  0.1328865  0.00000000
+#> [4,]  0.72814593 -0.1205861 -0.0153658  0.34399213
+#> [5,]  0.17425296  0.2876467  0.1184611 -0.02334409
+#> [6,] -0.00830176  0.2900605 -0.2229521 -0.13562305
 
-## Time difference of 21.75669 hours
+#> Time difference of 21.75669 hours
 ```
 
-We additionally provide the following parameters in the list: `beta`, which represents coefficients in the generalized linear model; `iter`, indicating the number of iterations required to meet the stopping rule under the specified configuration with the selected number of metagenes and seed; and `sigma`, denoting the estimated standard deviation in `U`.  
+We additionally provide the following parameters in the list: `beta`, which represents the covariates' coefficients in the generalized linear model; `iter`, indicating the number of iterations to reach the stopping rule; and `sigma`, denoting the estimated standard deviation in `U`.  
 
 
-Since we have known cell type annotation in our simulation study, we are able to calculate adjusted Rand index (ARI) to evaluate the clustering result. Here we use the `ARI` function from `aricode` package.  
+Since cell type labels are known in our simulation study, we are able to calculate the adjusted Rand index (ARI) to evaluate the clustering result. Here we use the `ARI` function from `aricode` package.  
 
 
 ```{r clustering ARI}
