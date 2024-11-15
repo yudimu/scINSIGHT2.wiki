@@ -121,7 +121,7 @@ ARI(clusters, cell_type)
 ## [1] 0.917813
 ```
 
-Additionally, the covariate-specific integration index is calculated for each covariate using build in function `integration_score`. This index is between 0 and 1, and a larger value indicates that the cells of a specific covariate are well mixed.       
+Additionally, the covariate-specific integration index is calculated for each covariate using the built-in function `integration_score`. This index is between 0 and 1, and a larger value indicates that the cells of a specific covariate are well mixed.       
 
 `integration_score` function has following parameters:  
 
@@ -130,7 +130,7 @@ Additionally, the covariate-specific integration index is calculated for each co
 * *covariates*. A list of covariate vectors.  
 
 
-The other two parameters are recomended to set as defaults:  
+The other two parameters are recommended to set as defaults:  
 
 * *s*. The number of cells that are closest neighbors of cell $i$ (defaults to 50).  
 
@@ -151,7 +151,7 @@ integration_score$BMI
 ```
 
 ```
-## [1] 0.9550536
+#> [1] 0.9550536
 ```
 
 ## tSNE plots colored by covariates
