@@ -1,7 +1,5 @@
 
-Integration of heterogeneous single-cell gene expression data including individual-level information using scINSIGHT2
-
-This vignette demonstrates how to use scINSIGHT2 package to analyze multiple single-cell gene expression matrices and how to obtain the factorized results from its returned objects. All datasets and obtained objects are included.
+This vignette demonstrates how to use the scINSIGHT2 package to jointly analyze multiple scRNA-seq samples and obtain the factorized results from its returned object. 
 
 ## Load data
 scINSIGHT2 requires a Seurat object as input, which includes the count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix, and the calculation of the log library size factor and highly variable genes will be performed automatically (another option is to provide the log library size factor). Here, we demonstrate using our simulation data as an example.
