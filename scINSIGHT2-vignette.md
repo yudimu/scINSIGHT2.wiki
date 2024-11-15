@@ -4,10 +4,11 @@ This vignette demonstrates how to use the scINSIGHT2 package to jointly analyze 
 
 ```{r load data, echo=TRUE, message=FALSE, warning=FALSE, results='hide'}
 library(scINSIGHT2)
+data(sysdata) # will load all the variables and results needed 
 ```
 
 ## Load data
-scINSIGHT2 requires a Seurat object as input, which should contain the concatenated count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix in the Seurat object, and processing steps will be performed automatically. Here, we demonstrate the usage with an example simulated dataset. The dataset and corresponding results can be downloaded from XXXXXXXXXXX.
+scINSIGHT2 requires a Seurat object as input, which should contain the concatenated count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix in the Seurat object, and processing steps will be performed automatically. Here, we demonstrate the usage with an example simulated dataset. 
 
 
 scINSIGHT2 expects that the sample index (e.g., subject ID or sample name) being included as `orig.ident` in `meta.data`. In this example dataset, we have 10 samples, and each sample has 500 cells and 2000 common genes.   
@@ -22,7 +23,7 @@ table(sim_object@meta.data$orig.ident)
 #> 500 500 500 500 500 500 500 500 500 500
 ```
 
-Additionally, `meta.data` should also include individual-level covariates to be used in the integration model. In this example, we consider `age`, `BMI`, `gender`, `condition1`, and `condition2`. Suppose the samples belong to three conditions: healthy, mild (disease), and severe (disease). To represent these conditions, we use two dummy variables, `condition1` and `condition2`. For gender, a value of 1 represents male and 0 represents female. Here, in the simulation, age and BMI are scaled. 
+Additionally, `meta.data` should also include individual-level covariates to be used in the integration model. In this example, we consider `age`, `BMI`, `gender`, `condition1`, and `condition2`. Suppose the samples belong to three conditions: healthy, mild (disease), and severe (disease). To represent these conditions, we use two dummy variables, `condition1` and `condition2`. For gender, a value of 1 represents male and 0 represents female. Here, in the simulation, age and BMI are standardized. 
 
 ```{r covariates, echo=TRUE, message=TRUE}
 # gender
