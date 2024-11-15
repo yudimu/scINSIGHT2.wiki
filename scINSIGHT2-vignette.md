@@ -10,9 +10,7 @@ library(scINSIGHT2)
 scINSIGHT2 requires a Seurat object as input, which should contain the count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix in the Seurat object, and processing steps will be performed automatically. Here, we demonstrate the usage with an example simulated dataset. The dataset can be downloaded from XXXXXXXXXXX.
 
 
-### Main components of the input Seurat object
-
-Sample index should be included as `orig.ident` in `meta.data`. In this simulation data set, we have 10 samples, and each sample has 500 cells and 2000 common genes.   
+scINSIGHT2 expects that the sample index (e.g., subject ID or sample name) being included as `orig.ident` in `meta.data`. In this example dataset, we have 10 samples, and each sample has 500 cells and 2000 common genes.   
 
 
 ```{r main components, echo=TRUE, message=TRUE}
