@@ -22,7 +22,7 @@ table(sim_object@meta.data$orig.ident)
 ## 500 500 500 500 500 500 500 500 500 500
 ```
 
-Additionally, the `meta.data` includes `age`, `BMI`, `gender`, `condition1`, `condition2`. We assume there are three conditions: healthy, mild, and severe. To represent these conditions, we use two dummy variables, `condition1` and `condition2`. For gender, a value of 1 represents male and 0 represents female. Here, in the simulation, age and BMI are scaled. In general analysis, users can choose to either scale the continuous variables or not.
+Additionally, `meta.data` should also include individual-level covariates to be used in the integration model. In this example, we consider `age`, `BMI`, `gender`, `condition1`, and `condition2`. Suppose the samples belong to three conditions: healthy, mild (disease), and severe (disease). To represent these conditions, we use two dummy variables, `condition1` and `condition2`. For gender, a value of 1 represents male and 0 represents female. Here, in the simulation, age and BMI are scaled. 
 
 ```{r covariates, echo=TRUE, message=TRUE}
 #gender
