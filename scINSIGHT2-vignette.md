@@ -1,13 +1,14 @@
 
 This vignette demonstrates how to use the scINSIGHT2 package to jointly analyze multiple scRNA-seq samples and obtain the factorized results from its returned object. 
 
-## Load data
-scINSIGHT2 requires a Seurat object as input, which includes the count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix, and the calculation of the log library size factor and highly variable genes will be performed automatically (another option is to provide the log library size factor). Here, we demonstrate using our simulation data as an example.
-
 
 ```{r load data, echo=TRUE, message=FALSE, warning=FALSE, results='hide'}
 library(scINSIGHT2)
 ```
+
+## Load data
+scINSIGHT2 requires a Seurat object as input, which should contain the count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix in the Seurat object, and processing steps will be performed automatically. Here, we demonstrate the usage with an example simulated dataset.
+
 
 ### Main components of the input Seurat object
 
