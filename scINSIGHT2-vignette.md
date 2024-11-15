@@ -7,7 +7,7 @@ library(scINSIGHT2)
 ```
 
 ## Load data
-scINSIGHT2 requires a Seurat object as input, which should contain the count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix in the Seurat object, and processing steps will be performed automatically. Here, we demonstrate the usage with an example simulated dataset. The dataset can be downloaded from XXXXXXXXXXX.
+scINSIGHT2 requires a Seurat object as input, which should contain the concatenated count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix in the Seurat object, and processing steps will be performed automatically. Here, we demonstrate the usage with an example simulated dataset. The dataset can be downloaded from XXXXXXXXXXX.
 
 
 scINSIGHT2 expects that the sample index (e.g., subject ID or sample name) being included as `orig.ident` in `meta.data`. In this example dataset, we have 10 samples, and each sample has 500 cells and 2000 common genes.   
@@ -42,13 +42,13 @@ table(sim_object@meta.data$condition2)
 #> 2000 3000
 ```
 
-## Run scINSIGHT2 algorithm
+## Run scINSIGHT2 
  
-After we have prepared the Seurat object, we can use `scINSIGHT2_estimate` to run the scINSIGHT2 algorithm. The most important parameters in this function are:
+After we prepare the Seurat object, we can use `scINSIGHT2_estimate` to run the scINSIGHT2 algorithm. The most important parameters in this function are:
 
-* *p_candidate*. Candidate number(s) of metagene(s), an integer or vector specifying the candidate number(s) of latent variable(s). Users can input either a integer or a vector of candidates. If input a vector, the function will select the optimal value. There is no specific rule to set the candidates, we suggest if you have a small dataset, you can try $p\leq 10$; for relatively large dataset, you can set $p$ in the range of 10 to 30.
+* *p_candidate*. Candidate number(s) of metagene(s), an integer or vector specifying the candidate number(s) of latent variable(s). Users can input either an integer or a vector of candidates. If input is a vector, the function will select the optimal value. 
 
-* *B*. Integer value specifying the number of candidate seeds for each candidate latent dimension `p` (defaults to 1). For example, if `B` is 5, then the candidate seeds are `c(1,2,3,4,5)`.
+* *B*. Integer value specifying the number of candidate seeds for each candidate latent dimension `p`. For example, if `B` is 5, then the candidate seeds are `c(1,2,3,4,5)`.
 
 * *libsize*. A vector of library size for each cell or NULL (defaults to NULL). If the users provide the complete count matrix, they can ignore this parameter, since the library size will be automatically calculated and the top 2000 highly variable genes will be selected. However, if the highly variable genes were already been selected by original study, then users should provide the corresponding library sizes.
 
@@ -64,6 +64,8 @@ final_result = scINSIGHT2_estimate(sim_object, p_candidate = c(3,4,5,6,7,8,9,10)
                                    B = 10, num.cores = 10, maxIter = 5000, libsize = libsize, 
                                    out.dir = './test_results/')
 ```
+
+
 
 ## Intepret scINSIGHT2 results
 After we run the `scINSIGHT2_estimate` function on this simulation data, the final results will be saved as a list. In this example, the selected number of metagenes `p` is 4, with the corresponding `seed` as 6. Each column within the latent matrix `U_norm` signifies a distinct normalized metagene. The `V` matrix, on the other hand, represents the associated loadings of the metagenes. The variable `time` records the total time of the computation. To access the specific runtime information corresponding to a particular `p` and `seed` combination, please refer to the specific `.rds` file located under the output directory. `clusters` saves the clustering results based on normalized metagenes using Louvain method. 
