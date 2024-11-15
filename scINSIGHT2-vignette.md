@@ -7,7 +7,7 @@ library(scINSIGHT2)
 ```
 
 ## Load data
-scINSIGHT2 requires a Seurat object as input, which should contain the concatenated count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix in the Seurat object, and processing steps will be performed automatically. Here, we demonstrate the usage with an example simulated dataset. The dataset can be downloaded from XXXXXXXXXXX.
+scINSIGHT2 requires a Seurat object as input, which should contain the concatenated count matrix for all samples, the corresponding sample index, and individual-level covariates (e.g., age, gender, BMI). Users only need to provide the original raw count matrix in the Seurat object, and processing steps will be performed automatically. Here, we demonstrate the usage with an example simulated dataset. The dataset and corresponding results can be downloaded from XXXXXXXXXXX.
 
 
 scINSIGHT2 expects that the sample index (e.g., subject ID or sample name) being included as `orig.ident` in `meta.data`. In this example dataset, we have 10 samples, and each sample has 500 cells and 2000 common genes.   
@@ -50,16 +50,16 @@ After we prepare the Seurat object, we can use `scINSIGHT2_estimate` to run the 
 
 * *B*. Integer value specifying the number of candidate seeds for each candidate latent dimension `p`. For example, if `B` is 5, then the candidate seeds are `c(1,2,3,4,5)`.
 
-* *libsize*. A vector of library size for each cell or NULL (defaults to NULL). If the users provide the complete count matrix, they can ignore this parameter, since the library size will be automatically calculated and the top 2000 highly variable genes will be selected. However, if the highly variable genes were already been selected by original study, then users should provide the corresponding library sizes.
+* *libsize*. A vector of library size for each cell or NULL (default). If the users provide the complete count matrix, they can ignore this parameter, since the library size will be automatically calculated and the top the corresponding library sizes need to be provided.
 
 * *num.cores*. An integer specifying the number of cores used for parallel computation (defaults to 1). We recommend setting this parameter to match the value of `B` to allow for simultaneous estimation with different seeds.
 
-* *out.dir*. The output directory, which saves all the intermediate results under different latent dimensions and seeds. 
+* *out.dir*. The output directory for saving all the intermediate results under different latent dimensions and seeds. 
 
-This code chunk shows how to run the main function of scINSIGHT2. To save time, users of this tutorial don't need to run the code, since the estimation results are embedded in the tutorial.
+This code chunk demonstrates an example of running 'scINSIGHT2_estimate'. The `final_result` object from this analysis can be downloaded from the link above.
 
 ```{r run scINSIGHT2, eval=FALSE, echo = TRUE, message=TRUE, results='hide'}
-#Run scINSIGHT2 main function
+# Run scINSIGHT2 main function
 final_result = scINSIGHT2_estimate(sim_object, p_candidate = c(3,4,5,6,7,8,9,10), 
                                    B = 10, num.cores = 10, maxIter = 5000, libsize = libsize, 
                                    out.dir = './test_results/')
