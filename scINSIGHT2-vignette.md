@@ -57,7 +57,7 @@ After we prepare the Seurat object, we can use `scINSIGHT2_estimate` to run the 
 
 * *out.dir*. The output directory for saving all the intermediate results under different latent dimensions and seeds. 
 
-This code chunk demonstrates an example of running 'scINSIGHT2_estimate'. The `final_result` object from this analysis can be downloaded from the link above.
+This code chunk demonstrates an example of running 'scINSIGHT2_estimate'. The `final_result` object from this analysis is already loaded at the beginning of the tutorial.
 
 ```{r run scINSIGHT2, eval=FALSE, echo = TRUE, message=TRUE, results='hide'}
 # Run scINSIGHT2 main function
