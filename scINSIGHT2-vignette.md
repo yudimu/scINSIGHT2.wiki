@@ -23,7 +23,7 @@ table(sim_object@meta.data$orig.ident)
 #> 500 500 500 500 500 500 500 500 500 500
 ```
 
-Additionally, `meta.data` should also include individual-level covariates to be used in the integration model. In this example, we consider `age`, `BMI`, `gender`, `condition1`, and `condition2`. Suppose the samples belong to three conditions: healthy, mild (disease), and severe (disease). To represent these conditions, we use two dummy variables, `condition1` and `condition2`. For gender, a value of 1 represents male and 0 represents female. Here, in the simulation, age and BMI are standardized. 
+Additionally, `meta.data` should also include individual-level covariates to be used in the integration model. In this example, we consider `age`, `BMI`, `gender`, `condition1`, `condition2` and `orig.ident` (sample ID). Suppose the samples belong to three conditions: healthy, mild (disease), and severe (disease). To represent these conditions, we use two dummy variables, `condition1` and `condition2`. For gender, a value of 1 represents male and 0 represents female. Here, in the simulation, age and BMI are standardized. 
 
 ```{r covariates, echo=TRUE, message=TRUE}
 # gender
