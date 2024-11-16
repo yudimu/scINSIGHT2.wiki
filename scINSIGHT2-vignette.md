@@ -69,7 +69,7 @@ final_result = scINSIGHT2_estimate(sim_object, p_candidate = 3:10,
 
 
 ## Interpret scINSIGHT2 results
-After we run the `scINSIGHT2_estimate` function on this dataset, the final results will be saved as a list. In this example, the selected number of metagenes `p` is 4, with the corresponding `seed` as 6. Each column within the latent matrix `U_norm` signifies a distinct normalized metagene. The `V` matrix, on the other hand, represents the associated loadings of the metagenes. The variable `time` records the total time of the computation. `clusters` record the clustering results based on normalized metagenes using the Louvain method. 
+After we run the `scINSIGHT2_estimate` function on this dataset, the final results will be saved as a list. In this example, the selected number of metagenes `p` is 4, with the corresponding `seed` as 6. Each column within the latent matrix `U_norm` signifies a distinct normalized metagene. The `V` matrix, on the other hand, represents the associated loadings of the metagenes. The variable `time` records the time of the computation under the selected metagene number and seed. `clusters` record the clustering results based on normalized metagenes using the Louvain method. 
 
 ```{r results, echo=TRUE}
 #Latent factor (normalized)
@@ -99,7 +99,7 @@ print(final_result[['time']])
 #> [5,]  0.17425296  0.2876467  0.1184611 -0.02334409
 #> [6,] -0.00830176  0.2900605 -0.2229521 -0.13562305
 
-#> Time difference of 21.75669 hours
+#> Time difference of 2.744427 hours
 ```
 
 We additionally provide the following parameters in the list: `beta`, which represents the covariates' coefficients in the generalized linear model; `iter`, indicating the number of iterations to reach the stopping rule; and `sigma`, denoting the estimated standard deviation in `U`.  
